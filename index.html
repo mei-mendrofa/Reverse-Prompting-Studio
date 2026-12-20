@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reverse Prompt AI - Mei Mendrofa</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'gradient-x': 'gradient-x 8s ease infinite',
+                    },
+                    keyframes: {
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        'gradient-x': {
+                            '0%, 100%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'left center'
+                            },
+                            '50%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'right center'
+                            },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #fdf2f8 0%, #eff6ff 35%, #f0fdfa 70%, #fefce8 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 20px 40px -15px rgba(14, 165, 233, 0.12), 0 0 1px 0 rgba(0,0,0,0.05);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 45%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-btn {
+            background: linear-gradient(135deg, #f43f5e 0%, #8b5cf6 50%, #0ea5e9 100%);
+            background-size: 200% auto;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .gradient-btn:hover {
+            background-position: right center;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -8px rgba(139, 92, 246, 0.45);
+        }
+        .gradient-btn:active {
+            transform: translateY(0);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(241, 245, 249, 0.6);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #f472b6, #60a5fa);
+            border-radius: 9999px;
+        }
+        .drop-zone-active {
+            border-color: #8b5cf6 !important;
+            background-color: rgba(139, 92, 246, 0.08) !important;
+            transform: scale(1.01);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-pink-200 selection:text-pink-900">
+
+    <!-- Decorative Background Blobs -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-pink-300/30 rounded-full blur-3xl animate-float"></div>
+        <div class="absolute top-1/3 -right-24 w-96 h-96 bg-cyan-300/30 rounded-full blur-3xl animate-float" style="animation-delay: 2s;"></div>
+        <div class="absolute -bottom-24 left-1/3 w-96 h-96 bg-violet-300/30 rounded-full blur-3xl animate-float" style="animation-delay: 4s;"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-pink-100 shadow-sm mb-4">
+                <span class="flex h-2.5 w-2.5 relative">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-gradient-to-r from-pink-500 to-violet-500"></span>
+                </span>
+                <span class="text-xs font-semibold tracking-wide uppercase text-slate-600">Powered by Gemini 3 Flash AI</span>
+            </div>
+            
+            <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight mb-3">
+                <span class="gradient-text">Reverse Prompting</span> <span class="text-slate-800">Studio</span>
+            </h1>
+            <p class="text-slate-600 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+                Ubah gambar atau ide teks sederhana menjadi <strong>prompt AI ultra-detail</strong> secara otomatis. Cocok untuk Midjourney, Gemini Image, DALL-E, maupun instruksi LLM tingkat lanjut.
+            </p>
+        </header>
+
+        <!-- Mode Selector Tabs -->
+        <div class="flex justify-center mb-8">
+            <div class="inline-flex p-1.5 rounded-2xl bg-white/80 backdrop-blur-md border border-slate-200/80 shadow-sm">
+                <button id="tab-image" onclick="switchMode('image')" class="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 bg-gradient-to-r from-pink-500 to-violet-500 text-white shadow-md">
+                    <i class="fa-solid fa-image"></i>
+                    <span>Gambar ke Prompt</span>
+                </button>
+                <button id="tab-text" onclick="switchMode('text')" class="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 text-slate-600 hover:text-slate-900">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Teks ke Prompt</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Workspace Card -->
+        <main class="glass-card rounded-3xl p-5 sm:p-8 mb-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- Left Column: Input Controls -->
+                <div class="lg:col-span-5 flex flex-col gap-6">
+                    
+                    <!-- Mode 1: Image Upload -->
+                    <div id="panel-image" class="flex flex-col gap-4">
+                        <label class="font-display font-bold text-slate-800 flex items-center gap-2 text-sm sm:text-base">
+                            <span class="w-7 h-7 rounded-lg bg-pink-100 text-pink-600 flex items-center justify-center text-xs"><i class="fa-solid fa-upload"></i></span>
+                            Unggah Gambar Referensi
+                        </label>
+                        
+                        <div id="drop-zone" class="relative group border-2 border-dashed border-slate-300 hover:border-violet-400 rounded-2xl p-6 text-center transition-all duration-300 bg-slate-50/70 hover:bg-violet-50/30 cursor-pointer min-h-[220px] flex flex-col items-center justify-center overflow-hidden">
+                            <input type="file" id="image-input" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
+                            
+                            <!-- Empty State -->
+                            <div id="upload-placeholder" class="flex flex-col items-center gap-3 pointer-events-none">
+                                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-100 to-violet-100 flex items-center justify-center text-violet-500 text-2xl shadow-sm group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-slate-700 text-sm">Klik atau seret gambar ke sini</p>
+                                    <p class="text-xs text-slate-400 mt-1">Mendukung JPG, PNG, WebP (Maks. 5MB)</p>
+                                </div>
+                            </div>
+
+                            <!-- Preview State -->
+                            <div id="image-preview-container" class="hidden w-full h-full relative">
+                                <img id="image-preview" src="" alt="Preview" class="w-full max-h-[240px] object-contain rounded-xl mx-auto">
+                                <button type="button" onclick="clearImage(event)" class="absolute top-2 right-2 z-20 w-8 h-8 rounded-full bg-rose-500 hover:bg-rose-600 text-white shadow-lg flex items-center justify-center transition-transform hover:scale-110" title="Hapus gambar">
+                                    <i class="fa-solid fa-xmark text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mode 2: Text Input -->
+                    <div id="panel-text" class="hidden flex-col gap-4">
+                        <label for="text-idea" class="font-display font-bold text-slate-800 flex items-center gap-2 text-sm sm:text-base">
+                            <span class="w-7 h-7 rounded-lg bg-cyan-100 text-cyan-600 flex items-center justify-center text-xs"><i class="fa-solid fa-pen-nib"></i></span>
+                            Ide / Hasil yang Ingin Di-reverse
+                        </label>
+                        <textarea id="text-idea" rows="6" placeholder="Contoh: 'Kucing astronot sedang minum kopi di bulan dengan gaya sinematik neon' atau tempelkan contoh output teks yang ingin kamu ketahui prompt-nya..." class="w-full rounded-2xl border border-slate-200 bg-white/90 p-4 text-sm text-slate-700 placeholder-slate-400 focus:border-violet-500 focus:ring-4 focus:ring-violet-100 outline-none transition-all resize-none"></textarea>
+                    </div>
+
+                    <!-- Settings -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Gaya / Format Prompt</label>
+                            <select id="prompt-style" class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-700 focus:border-violet-500 focus:ring-2 focus:ring-violet-100 outline-none">
+                                <option value="image-gen">Image Generator (Midjourney/Imagen)</option>
+                                <option value="gemini-llm">System / Instruksi Gemini AI</option>
+                                <option value="cinematic-video">Video AI (Veo / Sora / Runway)</option>
+                                <option value="copywriting">Copywriting & Konten Kreatif</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Bahasa Output</label>
+                            <select id="prompt-lang" class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-700 focus:border-violet-500 focus:ring-2 focus:ring-violet-100 outline-none">
+                                <option value="Indonesia & Inggris">Dwibahasa (ID + EN)</option>
+                                <option value="English">Bahasa Inggris (Optimal AI)</option>
+                                <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Detail Slider / Level -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="text-xs font-bold uppercase tracking-wider text-slate-500">Tingkat Detail</label>
+                            <span id="detail-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-700">Ultra Detail</span>
+                        </div>
+                        <input type="range" id="detail-level" min="1" max="3" value="3" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-violet-500">
+                        <div class="flex justify-between text-[11px] text-slate-400 mt-1 font-medium">
+                            <span>Ringkas</span>
+                            <span>Seimbang</span>
+                            <span>Ultra Detail</span>
+                        </div>
+                    </div>
+
+                    <!-- Action Button -->
+                    <button id="generate-btn" onclick="generateReversePrompt()" class="gradient-btn w-full py-3.5 px-6 rounded-2xl text-white font-display font-bold text-base shadow-lg flex items-center justify-center gap-2.5 cursor-pointer">
+                        <i class="fa-solid fa-sparkles"></i>
+                        <span>Generate Reverse Prompt</span>
+                    </button>
+                </div>
+
+                <!-- Right Column: Output Area -->
+                <div class="lg:col-span-7 flex flex-col">
+                    <div class="flex items-center justify-between mb-3">
+                        <label class="font-display font-bold text-slate-800 flex items-center gap-2 text-sm sm:text-base">
+                            <span class="w-7 h-7 rounded-lg bg-violet-100 text-violet-600 flex items-center justify-center text-xs"><i class="fa-solid fa-terminal"></i></span>
+                            Hasil Reverse Prompt
+                        </label>
+                        
+                        <div class="flex items-center gap-2">
+                            <button onclick="copyResult()" id="copy-btn" class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-violet-300 hover:bg-violet-50 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-all shadow-sm">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>Salin</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="relative flex-1 min-h-[320px] rounded-2xl bg-gradient-to-br from-slate-50 to-white border border-slate-200/90 p-5 shadow-inner flex flex-col">
+                        
+                        <!-- Loading Overlay -->
+                        <div id="loading-state" class="hidden absolute inset-0 bg-white/90 backdrop-blur-sm rounded-2xl z-10 flex flex-col items-center justify-center gap-4">
+                            <div class="relative w-16 h-16">
+                                <div class="absolute inset-0 rounded-full border-4 border-pink-100"></div>
+                                <div class="absolute inset-0 rounded-full border-4 border-t-pink-500 border-r-violet-500 border-b-cyan-500 border-l-transparent animate-spin"></div>
+                                <div class="absolute inset-0 flex items-center justify-center text-violet-500">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-lg animate-pulse"></i>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <p class="font-display font-bold text-slate-800">Menganalisis & Meracik Prompt...</p>
+                                <p class="text-xs text-slate-500 mt-1">Gemini AI sedang membedah elemen visual & struktur teks</p>
+                            </div>
+                        </div>
+
+                        <!-- Empty Output State -->
+                        <div id="empty-output" class="flex-1 flex flex-col items-center justify-center text-center p-6">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-50 to-pink-50 border border-slate-100 flex items-center justify-center text-slate-300 text-3xl mb-4">
+                                <i class="fa-solid fa-lightbulb"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-slate-700 text-base mb-1">Siap Menghasilkan Prompt</h3>
+                            <p class="text-xs sm:text-sm text-slate-400 max-w-sm">
+                                Unggah gambar atau ketik ide di sebelah kiri, lalu klik tombol <strong>Generate Reverse Prompt</strong> untuk melihat keajaibannya.
+                            </p>
+                        </div>
+
+                        <!-- Result Content -->
+                        <div id="output-content" class="hidden flex-1 overflow-y-auto pr-1 text-sm leading-relaxed text-slate-700 whitespace-pre-wrap font-medium"></div>
+                    </div>
+
+                    <!-- Quick Tips -->
+                    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-100 font-medium">
+                            <i class="fa-solid fa-bolt"></i> Tips: Gunakan gambar beresolusi jelas untuk hasil terbaik
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="text-center py-4">
+            <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/80 backdrop-blur-md border border-slate-200/70 shadow-sm">
+                <i class="fa-solid fa-code text-pink-500 text-xs"></i>
+                <span class="text-sm text-slate-600">Dibuat dengan <i class="fa-solid fa-heart text-rose-500 mx-0.5"></i> oleh</span>
+                <span class="font-display font-extrabold text-sm gradient-text">Mei Mendrofa</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 z-50">
+        <div class="flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-slate-900 text-white text-sm font-medium shadow-xl">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span id="toast-msg">Berhasil disalin!</span>
+        </div>
+    </div>
+
+    <script>
+        // --- State ---
+        let currentMode = 'image'; // 'image' | 'text'
+        let selectedImageBase64 = null;
+        let selectedImageMimeType = 'image/jpeg';
+
+        // --- UI Helpers ---
+        const toastEl = document.getElementById('toast');
+        const toastMsg = document.getElementById('toast-msg');
+        const toastIcon = document.getElementById('toast-icon');
+
+        function showToast(message, type = 'success') {
+            toastMsg.textContent = message;
+            if (type === 'error') {
+                toastIcon.className = 'fa-solid fa-circle-exclamation text-rose-400';
+            } else {
+                toastIcon.className = 'fa-solid fa-circle-check text-emerald-400';
+            }
+            toastEl.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                toastEl.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+
+        function switchMode(mode) {
+            currentMode = mode;
+            const tabImage = document.getElementById('tab-image');
+            const tabText = document.getElementById('tab-text');
+            const panelImage = document.getElementById('panel-image');
+            const panelText = document.getElementById('panel-text');
+
+            if (mode === 'image') {
+                tabImage.className = 'flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 bg-gradient-to-r from-pink-500 to-violet-500 text-white shadow-md';
+                tabText.className = 'flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 text-slate-600 hover:text-slate-900';
+                panelImage.classList.remove('hidden');
+                panelText.classList.add('hidden');
+                panelText.classList.remove('flex');
+            } else {
+                tabText.className = 'flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 bg-gradient-to-r from-cyan-500 to-violet-500 text-white shadow-md';
+                tabImage.className = 'flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 text-slate-600 hover:text-slate-900';
+                panelText.classList.remove('hidden');
+                panelText.classList.add('flex');
+                panelImage.classList.add('hidden');
+            }
+        }
+
+        // Detail slider badge update
+        const detailSlider = document.getElementById('detail-level');
+        const detailBadge = document.getElementById('detail-badge');
+        const detailLabels = { 1: 'Ringkas', 2: 'Seimbang', 3: 'Ultra Detail' };
+        detailSlider.addEventListener('input', (e) => {
+            detailBadge.textContent = detailLabels[e.target.value];
+        });
+
+        // --- Image Handling & Drag-Drop ---
+        const dropZone = document.getElementById('drop-zone');
+        const imageInput = document.getElementById('image-input');
+        const uploadPlaceholder = document.getElementById('upload-placeholder');
+        const previewContainer = document.getElementById('image-preview-container');
+        const imagePreview = document.getElementById('image-preview');
+
+        ['dragenter', 'dragover'].forEach(evt => {
+            dropZone.addEventListener(evt, (e) => {
+                e.preventDefault();
+                dropZone.classList.add('drop-zone-active');
+            });
+        });
+        ['dragleave', 'drop'].forEach(evt => {
+            dropZone.addEventListener(evt, (e) => {
+                e.preventDefault();
+                dropZone.classList.remove('drop-zone-active');
+            });
+        });
+        dropZone.addEventListener('drop', (e) => {
+            if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                handleImageFile(e.dataTransfer.files[0]);
+            }
+        });
+        imageInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) {
+                handleImageFile(e.target.files[0]);
+            }
+        });
+
+        function handleImageFile(file) {
+            if (!file.type.startsWith('image/')) {
+                showToast('Harap pilih file gambar yang valid (JPG, PNG, WebP).', 'error');
+                return;
+            }
+            if (file.size > 5 * 1024 * 1024) {
+                showToast('Ukuran gambar maksimal 5MB.', 'error');
+                return;
+            }
+            selectedImageMimeType = file.type;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const dataUrl = e.target.result;
+                imagePreview.src = dataUrl;
+                selectedImageBase64 = dataUrl.split(',')[1];
+                uploadPlaceholder.classList.add('hidden');
+                previewContainer.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearImage(event) {
+            event.stopPropagation();
+            selectedImageBase64 = null;
+            imageInput.value = '';
+            imagePreview.src = '';
+            uploadPlaceholder.classList.remove('hidden');
+            previewContainer.classList.add('hidden');
+        }
+
+        // --- Copy to Clipboard (iFrame safe) ---
+        function copyResult() {
+            const outputText = document.getElementById('output-content').textContent;
+            if (!outputText || outputText.trim() === '') {
+                showToast('Belum ada hasil prompt untuk disalin.', 'error');
+                return;
+            }
+            const textarea = document.createElement('textarea');
+            textarea.value = outputText;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Prompt berhasil disalin ke clipboard!');
+            } catch (err) {
+                showToast('Gagal menyalin prompt.', 'error');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // --- Gemini API Call with Exponential Backoff ---
+        async function fetchWithBackoff(url, options, maxRetries = 4) {
+            let delay = 1000;
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.ok) return response;
+                    if (response.status === 429 || response.status >= 500) {
+                        await new Promise(res => setTimeout(res, delay));
+                        delay *= 2;
+                        continue;
+                    }
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                } catch (err) {
+                    if (i === maxRetries - 1) throw err;
+                    await new Promise(res => setTimeout(res, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        async function generateReversePrompt() {
+            const style = document.getElementById('prompt-style').value;
+            const lang = document.getElementById('prompt-lang').value;
+            const detail = detailLabels[document.getElementById('detail-level').value];
+            const textIdea = document.getElementById('text-idea').value.trim();
+
+            if (currentMode === 'image' && !selectedImageBase64) {
+                showToast('Silakan unggah gambar referensi terlebih dahulu!', 'error');
+                return;
+            }
+            if (currentMode === 'text' && !textIdea) {
+                showToast('Silakan masukkan ide atau contoh teks terlebih dahulu!', 'error');
+                return;
+            }
+
+            const loadingState = document.getElementById('loading-state');
+            const emptyOutput = document.getElementById('empty-output');
+            const outputContent = document.getElementById('output-content');
+            const generateBtn = document.getElementById('generate-btn');
+
+            loadingState.classList.remove('hidden');
+            emptyOutput.classList.add('hidden');
+            generateBtn.disabled = true;
+            generateBtn.classList.add('opacity-70', 'cursor-not-allowed');
+
+            const styleDescriptions = {
+                'image-gen': 'Prompt Image Generator (seperti Midjourney v6, Gemini Imagen, DALL-E 3) yang mencakup subjek utama, gaya artistik, komposisi, pencahayaan, palet warna, lensa kamera, dan suasana.',
+                'gemini-llm': 'System Prompt / Instruksi terstruktur untuk Gemini AI (LLM) lengkap dengan Role/Persona, Tugas Utama, Batasan/Aturan, dan Format Output.',
+                'cinematic-video': 'Prompt Video AI (seperti Veo, Sora, Runway) yang mencakup pergerakan kamera, transisi, aksi subjek, pencahayaan dinamis, dan atmosfer.',
+                'copywriting': 'Prompt Copywriting & Konten Kreatif lengkap dengan target audiens, tone of voice, struktur hook-body-CTA, dan objektif.'
+            };
+
+            const systemInstruction = `Kamu adalah ahli Reverse Prompt Engineering kelas dunia. Tugasmu adalah menganalisis input pengguna (baik gambar maupun teks) dan menghasilkan prompt AI terbaik yang dapat mereproduksi hasil tersebut secara akurat.
+
+Format target: ${styleDescriptions[style]}
+Bahasa output: ${lang}
+Tingkat detail: ${detail}
+
+Berikan hasil yang rapi, terstruktur jelas, mudah disalin, dan siap langsung digunakan. Tanpa basa-basi pembuka yang panjang.`;
+
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            let parts = [];
+            if (currentMode === 'image') {
+                parts.push({
+                    text: `Lakukan reverse prompt engineering dari gambar ini. Buatlah ${styleDescriptions[style]} dengan tingkat detail ${detail} dalam bahasa ${lang}.`
+                });
+                parts.push({
+                    inlineData: {
+                        mimeType: selectedImageMimeType,
+                        data: selectedImageBase64
+                    }
+                });
+            } else {
+                parts.push({
+                    text: `Lakukan reverse prompt engineering dari ide/teks berikut:\n\n"${textIdea}"\n\nBuatlah ${styleDescriptions[style]} dengan tingkat detail ${detail} dalam bahasa ${lang}.`
+                });
+            }
+
+            const payload = {
+                contents: [{ role: 'user', parts: parts }],
+                systemInstruction: { parts: [{ text: systemInstruction }] }
+            };
+
+            try {
+                const response = await fetchWithBackoff(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+                const generatedText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (generatedText) {
+                    outputContent.textContent = generatedText.trim();
+                    outputContent.classList.remove('hidden');
+                    showToast('Reverse prompt berhasil dibuat!');
+                } else {
+                    throw new Error('Respon dari AI kosong.');
+                }
+            } catch (error) {
+                outputContent.textContent = 'Maaf, terjadi kesalahan saat memproses permintaan ke Gemini AI. Silakan coba lagi beberapa saat lagi.';
+                outputContent.classList.remove('hidden');
+                showToast('Gagal menghasilkan prompt. Coba lagi.', 'error');
+            } finally {
+                loadingState.classList.add('hidden');
+                generateBtn.disabled = false;
+                generateBtn.classList.remove('opacity-70', 'cursor-not-allowed');
+            }
+        }
+    </script>
+</body>
+</html>
